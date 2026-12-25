@@ -22,9 +22,7 @@ format long e;
 Nlist = [12 24 48 96 192 384];
 qpar  = 0.5;
 
-% IMPORTANT: this value must match the final manuscript everywhere.
-% The original MATLAB source supplied for the manuscript uses nu = 0.5.
-nu = 0.5;
+nu = 1;
 
 plotFloor = 1e-16;
 
