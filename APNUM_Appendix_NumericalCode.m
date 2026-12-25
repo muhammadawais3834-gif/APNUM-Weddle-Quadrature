@@ -13,7 +13,7 @@
 %   E5: q-digamma psi_q(x), q=0.5,        [1,2]
 %   E6: f(x)=W'_nu(x), normalized Bessel, [1,2]
 %
-% MATLAB R2016b or later.
+% MATLAB R2020a or later.
 
 clear; clc; close all;
 format long e;
@@ -75,7 +75,7 @@ examples(6).f = @(x) W1_apnum(x,nu);
 examples(6).a = 1;
 examples(6).b = 2;
 examples(6).Iref = W0_apnum(2,nu)-W0_apnum(1,nu);
-examples(6).titleTex = sprintf('$f(x)=\\mathcal{W}_{\\nu}''(x)$, $\\nu=%.1f$',nu);
+examples(6).titleTex = sprintf('$f(x)=\\mathcal{W}_{\\nu}''(x)$, $\\nu=%g$',nu);
 
 %% Compute approximations and errors
 methodNames = {'NC-2','G-2','M-2'};
@@ -116,9 +116,10 @@ for e = 1:nExamples
         end
     end
 
+    satTol = 1e-14; % treat errors below this as double-precision saturation
     for m = 1:nMethods
         for j = 1:nN-1
-            if AbsErr(e,j,m) > 0 && AbsErr(e,j+1,m) > 0
+            if AbsErr(e,j,m) > satTol && AbsErr(e,j+1,m) > satTol
                 ObsOrd(e,j,m) = log2(AbsErr(e,j,m)/AbsErr(e,j+1,m));
             end
         end
